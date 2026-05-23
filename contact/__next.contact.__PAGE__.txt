@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[40346,["/_next/static/chunks/6f70c131dad96736.js","/_next/static/chunks/4dc4f157a4d3a66b.js","/_next/static/chunks/4f7463b7fd552b3b.js"],"ContactPage"]
+3:I[77611,["/_next/static/chunks/a0fdedc97420b978.js","/_next/static/chunks/17b93ea3dfd97873.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"buildId":"VEUMppm9G-ew3hVeiIz_j","rsc":["$","$1","c",{"children":[["$","$L2",null,{"data-inspector-line":"11","data-inspector-column":"9","data-inspector-relative-path":"src/app/contact/page.tsx"}],[["$","script","script-0",{"src":"/_next/static/chunks/4f7463b7fd552b3b.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
+5:null

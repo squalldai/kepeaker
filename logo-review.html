@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KE PEAKER Logo Design Review</title>
+  <link href="https://fonts.googleapis.cn/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #07111F;
+      color: #F8FAFC;
+      min-height: 100vh;
+    }
+    .header {
+      text-align: center;
+      padding: 60px 24px 40px;
+      border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+    }
+    .header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #3B82F6, #06B6D4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header p {
+      margin-top: 12px;
+      color: #94A3B8;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #3B82F6;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      border-radius: 9999px;
+      margin-bottom: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 24px;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    .card {
+      border: 1px solid rgba(59, 130, 246, 0.12);
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(13, 27, 42, 0.6);
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+    }
+    .card:hover {
+      border-color: rgba(59, 130, 246, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(59, 130, 246, 0.08);
+    }
+    .card-dark {
+      background: #07111F;
+      padding: 48px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      border-bottom: 1px solid rgba(59, 130, 246, 0.08);
+    }
+    .card-light {
+      background: #F8FAFC;
+      padding: 48px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .card-info {
+      padding: 24px 28px;
+    }
+    .card-info h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #F8FAFC;
+      margin-bottom: 6px;
+    }
+    .card-info .desc {
+      font-size: 13px;
+      color: #94A3B8;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 500;
+      border-radius: 6px;
+      background: rgba(59, 130, 246, 0.08);
+      color: #60A5FA;
+      border: 1px solid rgba(59, 130, 246, 0.12);
+    }
+    .tag.accent {
+      background: rgba(6, 182, 212, 0.08);
+      color: #22D3EE;
+      border-color: rgba(6, 182, 212, 0.12);
+    }
+    .tag.purple {
+      background: rgba(139, 92, 246, 0.08);
+      color: #A78BFA;
+      border-color: rgba(139, 92, 246, 0.12);
+    }
+    .selected-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #22C55E;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      border-radius: 9999px;
+    }
+    .section-title {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 24px 0;
+    }
+    .section-title h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #F8FAFC;
+      margin-bottom: 4px;
+    }
+    .section-title p {
+      font-size: 14px;
+      color: #64748B;
+    }
+    .navbar-preview {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    .navbar-mock {
+      background: rgba(13, 27, 42, 0.8);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(59, 130, 246, 0.12);
+      border-radius: 12px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .navbar-mock .nav-links {
+      display: flex;
+      gap: 24px;
+    }
+    .navbar-mock .nav-links span {
+      font-size: 13px;
+      color: #64748B;
+    }
+    .navbar-mock .nav-links span.active {
+      color: #F8FAFC;
+    }
+    .navbar-mock .nav-cta {
+      margin-left: auto;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .navbar-mock .nav-cta .btn-ghost {
+      font-size: 13px;
+      color: #94A3B8;
+    }
+    .navbar-mock .nav-cta .btn-primary {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #3B82F6, #06B6D4);
+      padding: 6px 16px;
+      border-radius: 8px;
+    }
+    .divider {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .divider hr {
+      border: none;
+      border-top: 1px solid rgba(59, 130, 246, 0.1);
+    }
+    .size-comparison {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    .size-row {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(59, 130, 246, 0.06);
+    }
+    .size-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      min-width: 120px;
+    }
+    .note-box {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .note-box div {
+      background: rgba(59, 130, 246, 0.05);
+      border: 1px solid rgba(59, 130, 246, 0.12);
+      border-radius: 12px;
+      padding: 20px 24px;
+      font-size: 13px;
+      color: #94A3B8;
+      line-height: 1.7;
+    }
+    .note-box strong {
+      color: #F8FAFC;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="badge">Logo Design Review</span>
+    <h1>KE PEAKER Logo Design Proposals</h1>
+    <p>Inspired by KEEP's angular geometric K — reimagined for enterprise AI with dark tech aesthetics.<br>Please review the options below and select your preferred design.</p>
+  </div>
+
+  <div class="section-title">
+    <h2>Option A — Angular Slash K</h2>
+    <p>KEEP-inspired diagonal slash, dual-tone gradient, clean geometric form</p>
+  </div>
+  <div class="grid">
+    <div class="card" style="position:relative;">
+      <div class="card-dark">
+        <!-- Option A: Angular Slash K - Dark -->
+        <svg width="200" height="80" viewBox="0 0 200 80">
+          <defs>
+            <linearGradient id="gradA1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#3B82F6"/>
+              <stop offset="100%" style="stop-color:#06B6D4"/>
+            </linearGradient>
+          </defs>
+          <!-- K: vertical stem -->
+          <rect x="8" y="6" width="14" height="68" rx="3" fill="url(#gradA1)"/>
+          <!-- K: upper diagonal arm -->
+          <path d="M28 42 L62 6 L78 6 L44 42 Z" fill="url(#gradA1)"/>
+          <!-- K: lower diagonal leg with angular slash cut -->
+          <path d="M28 42 L44 42 L78 74 L62 74 L36 52 Z" fill="url(#gradA1)"/>
+          <!-- Brand text -->
+          <text x="96" y="34" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#F8FAFC" letter-spacing="-0.02em">KE PEAKER</text>
+          <text x="96" y="52" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#3B82F6" letter-spacing="0.2em">HOLDCO LLC</text>
+        </svg>
+      </div>
+      <div class="card-light">
+        <!-- Option A: Light bg -->
+        <svg width="200" height="80" viewBox="0 0 200 80">
+          <defs>
+            <linearGradient id="gradA2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#2563EB"/>
+              <stop offset="100%" style="stop-color:#0891B2"/>
+            </linearGradient>
+          </defs>
+          <rect x="8" y="6" width="14" height="68" rx="3" fill="url(#gradA2)"/>
+          <path d="M28 42 L62 6 L78 6 L44 42 Z" fill="url(#gradA2)"/>
+          <path d="M28 42 L44 42 L78 74 L62 74 L36 52 Z" fill="url(#gradA2)"/>
+          <text x="96" y="34" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#0F172A" letter-spacing="-0.02em">KE PEAKER</text>
+          <text x="96" y="52" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#2563EB" letter-spacing="0.2em">HOLDCO LLC</text>
+        </svg>
+      </div>
+      <div class="card-info">
+        <h3>Angular Slash K</h3>
+        <p class="desc">Direct KEEP inspiration — bold angular cut on the diagonal leg creates a dynamic slash. Two geometric planes form the K with clean separation. Gradient from Electric Blue to Cyan reinforces tech identity.</p>
+        <div class="tag-row">
+          <span class="tag">KEEP-style</span>
+          <span class="tag accent">Angular Cut</span>
+          <span class="tag purple">Gradient</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="position:relative;">
+      <div class="card-dark">
+        <!-- Option A icon-only -->
+        <svg width="64" height="64" viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="gradA1i" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#3B82F6"/>
+              <stop offset="100%" style="stop-color:#06B6D4"/>
+            </linearGradient>
+          </defs>
+          <rect x="6" y="4" width="11" height="56" rx="2.5" fill="url(#gradA1i)"/>
+          <path d="M23 32 L50 4 L62 4 L35 32 Z" fill="url(#gradA1i)"/>
+          <path d="M23 32 L35 32 L62 60 L50 60 L30 42 Z" fill="url(#gradA1i)"/>
+        </svg>
+      </div>
+      <div class="card-info" style="text-align:center; padding-top:32px;">
+        <h3>Icon-Only (Favicon / App Icon)</h3>
+        <p class="desc">Standalone K mark for favicon, app icons, and small-size applications. Recognizable at 16x16px.</p>
+        <div class="tag-row" style="justify-content:center;">
+          <span class="tag">Favicon</span>
+          <span class="tag accent">App Icon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><hr></div>
+
+  <div class="section-title">
+    <h2>Option B — Split Plane K</h2>
+    <p>Two independent angular planes with a gap, suggesting data flow and agent coordination</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-dark">
+        <svg width="200" height="80" viewBox="0 0 200 80">
+          <defs>
+            <linearGradient id="gradB1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#3B82F6"/>
+              <stop offset="100%" style="stop-color:#06B6D4"/>
+            </linearGradient>
+          </defs>
+          <!-- Vertical stem -->
+          <rect x="8" y="6" width="13" height="68" rx="3" fill="url(#gradB1)"/>
+          <!-- Upper arm plane (separated) -->
+          <path d="M28 40 L60 6 L74 6 L40 40 Z" fill="url(#gradB1)" opacity="0.9"/>
+          <!-- Gap between planes -->
+          <!-- Lower leg plane (separated, shifted) -->
+          <path d="M30 46 L48 46 L74 74 L58 74 Z" fill="url(#gradB1)"/>
+          <!-- Small connecting dot at junction -->
+          <circle cx="29" cy="43" r="2.5" fill="#06B6D4"/>
+          <!-- Brand text -->
+          <text x="96" y="34" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#F8FAFC" letter-spacing="-0.02em">KE PEAKER</text>
+          <text x="96" y="52" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#3B82F6" letter-spacing="0.2em">HOLDCO LLC</text>
+        </svg>
+      </div>
+      <div class="card-light">
+        <svg width="200" height="80" viewBox="0 0 200 80">
+          <defs>
+            <linearGradient id="gradB2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#2563EB"/>
+              <stop offset="100%" style="stop-color:#0891B2"/>
+            </linearGradient>
+          </defs>
+          <rect x="8" y="6" width="13" height="68" rx="3" fill="url(#gradB2)"/>
+          <path d="M28 40 L60 6 L74 6 L40 40 Z" fill="url(#gradB2)" opacity="0.9"/>
+          <path d="M30 46 L48 46 L74 74 L58 74 Z" fill="url(#gradB2)"/>
+          <circle cx="29" cy="43" r="2.5" fill="#0891B2"/>
+          <text x="96" y="34" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#0F172A" letter-spacing="-0.02em">KE PEAKER</text>
+          <text x="96" y="52" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#2563EB" letter-spacing="0.2em">HOLDCO LLC</text>
+        </svg>
+      </div>
+      <div class="card-info">
+        <h3>Split Plane K</h3>
+        <p class="desc">The K is formed by two independent geometric planes with a deliberate gap, connected only by a small cyan dot — representing the agent junction point. The separation implies modularity and data flow between coordinated components.</p>
+        <div class="tag-row">
+          <span class="tag">Modular</span>
+          <span class="tag accent">Agent Junction</span>
+          <span class="tag purple">Gap Design</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-dark">
+        <svg width="64" height="64" viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="gradB1i" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#3B82F6"/>
+              <stop offset="100%" style="stop-color:#06B6D4"/>
+            </linearGradient>
+          </defs>
+          <rect x="5" y="4" width="10" height="56" rx="2" fill="url(#gradB1i)"/>
+          <path d="M22 32 L48 4 L60 4 L34 32 Z" fill="url(#gradB1i)" opacity="0.9"/>
+          <path d="M24 36 L38 36 L60 60 L46 60 Z" fill="url(#gradB1i)"/>
+          <circle cx="23" cy="34" r="2" fill="#06B6D4"/>
+        </svg>
+      </div>
+      <div class="card-info" style="text-align:center; padding-top:32px;">
+        <h3>Icon-Only (Favicon / App Icon)</h3>
+        <p class="desc">Split K mark with junction dot. The gap creates visual intrigue even at small sizes.</p>
+        <div class="tag-row" style="justify-content:center;">
+          <span class="tag">Favicon</span>
+          <span class="tag accent">App Icon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><hr></div>
+
+  <div class="section-title">
+    <h2>Option C — Circuit K</h2>
+    <p>Angular K with embedded circuit trace — the intersection point glows like an active data node</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-dark">
+        <svg width="200" height="80" viewBox="0 0 200 80">
+          <defs>
+            <linearGradient id="gradC1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#3B82F6"/>
+              <stop offset="100%" style="stop-color:#06B6D4"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="2" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <!-- Vertical stem with circuit notch -->
+          <rect x="8" y="6" width="13" height="30" rx="2" fill="url(#gradC1)"/>
+          <rect x="8" y="44" width="13" height="30" rx="2" fill="url(#gradC1)"/>
+          <!-- Circuit notch in stem -->
+          <rect x="8" y="36" width="13" height="8" rx="1" fill="url(#gradC1)" opacity="0.4"/>
+          <!-- Horizontal circuit trace at junction -->
+          <line x1="21" y1="40" x2="26" y2="40" stroke="#06B6D4" stroke-width="2"/>
+          <!-- Upper arm -->
+          <path d="M26 40 L60 6 L74 6 L40 40 Z" fill="url(#gradC1)" opacity="0.9"/>
+          <!-- Lower leg -->
+          <path d="M26 40 L40 40 L74 74 L60 74 Z" fill="url(#gradC1)"/>
+          <!-- Active node at intersection -->
+          <circle cx="26" cy="40" r="4" fill="#06B6D4" filter="url(#glow)"/>
+          <!-- Brand text -->
+          <text x="96" y="34" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#F8FAFC" letter-spacing="-0.02em">KE PEAKER</text>
+          <text x="96" y="52" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#3B82F6" letter-spacing="0.2em">HOLDCO LLC</text>
+        </svg>
+      </div>
+      <div class="card-light">
+        <svg width="200" height="80" viewBox="0 0 200 80">
+          <defs>
+            <linearGradient id="gradC2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#2563EB"/>
+              <stop offset="100%" style="stop-color:#0891B2"/>
+            </linearGradient>
+          </defs>
+          <rect x="8" y="6" width="13" height="30" rx="2" fill="url(#gradC2)"/>
+          <rect x="8" y="44" width="13" height="30" rx="2" fill="url(#gradC2)"/>
+          <rect x="8" y="36" width="13" height="8" rx="1" fill="url(#gradC2)" opacity="0.4"/>
+          <line x1="21" y1="40" x2="26" y2="40" stroke="#0891B2" stroke-width="2"/>
+          <path d="M26 40 L60 6 L74 6 L40 40 Z" fill="url(#gradC2)" opacity="0.9"/>
+          <path d="M26 40 L40 40 L74 74 L60 74 Z" fill="url(#gradC2)"/>
+          <circle cx="26" cy="40" r="4" fill="#0891B2"/>
+          <text x="96" y="34" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#0F172A" letter-spacing="-0.02em">KE PEAKER</text>
+          <text x="96" y="52" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#2563EB" letter-spacing="0.2em">HOLDCO LLC</text>
+        </svg>
+      </div>
+      <div class="card-info">
+        <h3>Circuit K</h3>
+        <p class="desc">The K junction point becomes an active circuit node with a glowing cyan dot and a subtle trace. The stem has a notch suggesting a data channel. This design communicates "active intelligence" — the K is not just a letter, it's a processing node.</p>
+        <div class="tag-row">
+          <span class="tag">Circuit Node</span>
+          <span class="tag accent">Active Glow</span>
+          <span class="tag purple">Data Trace</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-dark">
+        <svg width="64" height="64" viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="gradC1i" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#3B82F6"/>
+              <stop offset="100%" style="stop-color:#06B6D4"/>
+            </linearGradient>
+            <filter id="glow2">
+              <feGaussianBlur stdDeviation="1.5" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <rect x="5" y="4" width="10" height="24" rx="2" fill="url(#gradC1i)"/>
+          <rect x="5" y="36" width="10" height="24" rx="2" fill="url(#gradC1i)"/>
+          <rect x="5" y="28" width="10" height="8" rx="1" fill="url(#gradC1i)" opacity="0.4"/>
+          <line x1="15" y1="32" x2="19" y2="32" stroke="#06B6D4" stroke-width="1.5"/>
+          <path d="M19 32 L46 4 L58 4 L31 32 Z" fill="url(#gradC1i)" opacity="0.9"/>
+          <path d="M19 32 L31 32 L58 60 L46 60 Z" fill="url(#gradC1i)"/>
+          <circle cx="19" cy="32" r="3" fill="#06B6D4" filter="url(#glow2)"/>
+        </svg>
+      </div>
+      <div class="card-info" style="text-align:center; padding-top:32px;">
+        <h3>Icon-Only (Favicon / App Icon)</h3>
+        <p class="desc">Circuit K with active node. The glowing junction point is the hero element.</p>
+        <div class="tag-row" style="justify-content:center;">
+          <span class="tag">Favicon</span>
+          <span class="tag accent">App Icon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><hr></div>
+
+  <div class="section-title">
+    <h2>Option D — Rounded Container K</h2>
+    <p>KEE-style: K mark inside a rounded square, gradient-filled — strong app icon presence</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-dark">
+        <svg width="200" height="80" viewBox="0 0 200 80">
+          <defs>
+            <linearGradient id="gradD1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#3B82F6"/>
+              <stop offset="100%" style="stop-color:#06B6D4"/>
+            </linearGradient>
+          </defs>
+          <!-- Rounded square container -->
+          <rect x="2" y="2" width="76" height="76" rx="18" fill="url(#gradD1)"/>
+          <!-- K inside - white -->
+          <rect x="16" y="14" width="10" height="52" rx="2" fill="white"/>
+          <path d="M32 40 L56 14 L68 14 L44 40 Z" fill="white" opacity="0.95"/>
+          <path d="M32 40 L44 40 L68 66 L56 66 Z" fill="white"/>
+          <!-- Brand text -->
+          <text x="96" y="34" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#F8FAFC" letter-spacing="-0.02em">KE PEAKER</text>
+          <text x="96" y="52" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#3B82F6" letter-spacing="0.2em">HOLDCO LLC</text>
+        </svg>
+      </div>
+      <div class="card-light">
+        <svg width="200" height="80" viewBox="0 0 200 80">
+          <defs>
+            <linearGradient id="gradD2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#2563EB"/>
+              <stop offset="100%" style="stop-color:#0891B2"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="76" height="76" rx="18" fill="url(#gradD2)"/>
+          <rect x="16" y="14" width="10" height="52" rx="2" fill="white"/>
+          <path d="M32 40 L56 14 L68 14 L44 40 Z" fill="white" opacity="0.95"/>
+          <path d="M32 40 L44 40 L68 66 L56 66 Z" fill="white"/>
+          <text x="96" y="34" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#0F172A" letter-spacing="-0.02em">KE PEAKER</text>
+          <text x="96" y="52" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#2563EB" letter-spacing="0.2em">HOLDCO LLC</text>
+        </svg>
+      </div>
+      <div class="card-info">
+        <h3>Rounded Container K</h3>
+        <p class="desc">Most app-icon friendly — a white K sits inside a gradient-filled rounded square. The KEEP DNA is strongest here: bold, geometric, contained. Ideal for social media avatars, mobile app icons, and brand marks that need to work at any size.</p>
+        <div class="tag-row">
+          <span class="tag">App Icon</span>
+          <span class="tag accent">Contained</span>
+          <span class="tag purple">Social Avatar</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-dark">
+        <svg width="64" height="64" viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="gradD1i" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#3B82F6"/>
+              <stop offset="100%" style="stop-color:#06B6D4"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#gradD1i)"/>
+          <rect x="14" y="12" width="8" height="40" rx="1.5" fill="white"/>
+          <path d="M26 32 L44 12 L54 12 L36 32 Z" fill="white" opacity="0.95"/>
+          <path d="M26 32 L36 32 L54 52 L44 52 Z" fill="white"/>
+        </svg>
+      </div>
+      <div class="card-info" style="text-align:center; padding-top:32px;">
+        <h3>Icon-Only (Favicon / App Icon)</h3>
+        <p class="desc">Contained K mark. Works perfectly as favicon and app icon at any resolution.</p>
+        <div class="tag-row" style="justify-content:center;">
+          <span class="tag">Favicon</span>
+          <span class="tag accent">App Icon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><hr></div>
+
+  <!-- Navbar Preview with Option A -->
+  <div class="section-title">
+    <h2>Navbar Preview</h2>
+    <p>How Option A (Angular Slash K) looks in the actual navbar context</p>
+  </div>
+  <div class="navbar-preview">
+    <div class="navbar-mock">
+      <svg width="120" height="36" viewBox="0 0 120 36">
+        <defs>
+          <linearGradient id="gradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#3B82F6"/>
+            <stop offset="100%" style="stop-color:#06B6D4"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="3" width="7" height="30" rx="1.5" fill="url(#gradNav)"/>
+        <path d="M13 18 L28 3 L35 3 L20 18 Z" fill="url(#gradNav)"/>
+        <path d="M13 18 L20 18 L35 33 L28 33 Z" fill="url(#gradNav)"/>
+        <text x="44" y="16" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#F8FAFC" letter-spacing="0.05em">KE PEAKER</text>
+        <text x="44" y="27" font-family="Inter, sans-serif" font-size="6" font-weight="600" fill="#3B82F6" letter-spacing="0.18em">HOLDCO LLC</text>
+      </svg>
+      <div class="nav-links">
+        <span class="active">Home</span>
+        <span>Solutions</span>
+        <span>Technology</span>
+        <span>Industries</span>
+        <span>About</span>
+        <span>Contact</span>
+      </div>
+      <div class="nav-cta">
+        <span class="btn-ghost">Contact Sales</span>
+        <span class="btn-primary">Book a Demo</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><hr></div>
+
+  <!-- Size comparison for Option A -->
+  <div class="section-title">
+    <h2>Size Consistency Check</h2>
+    <p>Option A at various scales — must remain legible and recognizable</p>
+  </div>
+  <div class="size-comparison">
+    <div class="size-row">
+      <span class="size-label">Navbar (36px)</span>
+      <svg width="120" height="36" viewBox="0 0 120 36">
+        <defs><linearGradient id="sz1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#3B82F6"/><stop offset="100%" style="stop-color:#06B6D4"/></linearGradient></defs>
+        <rect x="2" y="3" width="7" height="30" rx="1.5" fill="url(#sz1)"/>
+        <path d="M13 18 L28 3 L35 3 L20 18 Z" fill="url(#sz1)"/>
+        <path d="M13 18 L20 18 L35 33 L28 33 Z" fill="url(#sz1)"/>
+        <text x="44" y="16" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#F8FAFC">KE PEAKER</text>
+        <text x="44" y="27" font-family="Inter, sans-serif" font-size="6" font-weight="600" fill="#3B82F6" letter-spacing="0.15em">HOLDCO LLC</text>
+      </svg>
+    </div>
+    <div class="size-row">
+      <span class="size-label">Favicon (32px)</span>
+      <svg width="32" height="32" viewBox="0 0 64 64">
+        <defs><linearGradient id="sz2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#3B82F6"/><stop offset="100%" style="stop-color:#06B6D4"/></linearGradient></defs>
+        <rect x="5" y="4" width="11" height="56" rx="2" fill="url(#sz2)"/>
+        <path d="M22 32 L50 4 L62 4 L35 32 Z" fill="url(#sz2)"/>
+        <path d="M22 32 L35 32 L62 60 L50 60 Z" fill="url(#sz2)"/>
+      </svg>
+    </div>
+    <div class="size-row">
+      <span class="size-label">16px Favicon</span>
+      <svg width="16" height="16" viewBox="0 0 64 64">
+        <defs><linearGradient id="sz3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#3B82F6"/><stop offset="100%" style="stop-color:#06B6D4"/></linearGradient></defs>
+        <rect x="5" y="4" width="11" height="56" rx="2" fill="url(#sz3)"/>
+        <path d="M22 32 L50 4 L62 4 L35 32 Z" fill="url(#sz3)"/>
+        <path d="M22 32 L35 32 L62 60 L50 60 Z" fill="url(#sz3)"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <div>
+      <strong>Design Notes:</strong><br>
+      All logos use SVG for infinite scalability and crisp rendering at any resolution.<br>
+      Gradient direction: Electric Blue (#3B82F6) → Cyan (#06B6D4) — consistent with the site's accent palette.<br>
+      The "KE PEAKER" wordmark uses Inter Extra Bold (800) with tight tracking; "HOLDCO LLC" uses Inter Semi Bold (600) with wide tracking and blue accent color.<br><br>
+      <strong>Recommendation:</strong> Option A (Angular Slash K) offers the strongest KEEP DNA while remaining distinctly enterprise. Option C (Circuit K) adds the most AI/tech narrative. Option D (Rounded Container) is the safest app-icon choice.
+    </div>
+  </div>
+  <div style="height: 80px;"></div>
+</body>
+</html>
